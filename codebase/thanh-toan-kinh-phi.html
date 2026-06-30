@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuất Thanh Toán Kinh Phí Đào Tạo - Bạch Mai</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- SheetJS (Excel parsing) -->
+    <script src="xlsx.full.min.js"></script>
+    <!-- ExcelJS (Excel styled generation) -->
+    <script src="exceljs.min.js"></script>
+    <style>
+        @media print {
+            #paperDocument1 {
+                page-break-after: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation & Controls -->
+        <aside class="sidebar no-print">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <span class="logo-text">BẠCH MAI</span>
+                </div>
+                <p class="sidebar-subtitle">Thanh Toán Kinh Phí</p>
+            </div>
+
+            <!-- Import Section -->
+            <div class="sidebar-section">
+                <h3>1. Nguồn Dữ Liệu</h3>
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" accept=".xlsx, .xls" style="display: none;">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                    </svg>
+                    <p class="upload-title">Kéo thả file Excel vào đây</p>
+                    <p class="upload-subtitle">Hoặc bấm để chọn file</p>
+                    <span class="file-name-display" id="fileNameDisplay">Chưa có file nào được chọn</span>
+                </div>
+                <div style="margin-top: 10px; margin-bottom: 8px;">
+                    <label for="serverFileSelect" style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 4px; color: var(--text-secondary);">Chọn file từ máy chủ:</label>
+                    <select id="serverFileSelect" style="width: 100%; font-size: 0.85rem; padding: 6px; border-radius: 4px; border: 1px solid var(--border-color); background-color: var(--card-bg); color: var(--text-primary);">
+                        <option value="Mẫu.xlsx">Mẫu.xlsx (Dữ liệu gốc 3 lớp)</option>
+                        <option value="Mẫu KSNK.xlsx">Mẫu KSNK.xlsx (Dữ liệu 3 học viên KSNK)</option>
+                        <option value="Danh sách thi lớp Khử khuẩn, tiệt khuẩn dụng cụ y tế.xlsx">Danh sách thi lớp Khử khuẩn...</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm btn-block" id="btnLoadDemo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    Tải dữ liệu file đã chọn
+                </button>
+            </div>
+
+            <!-- Configuration Section -->
+            <div class="sidebar-section scrollable">
+                <h3>2. Thông Tin Thanh Toán</h3>
+                <form id="configForm">
+                    <div class="form-group">
+                        <label for="receiverDept">Bộ phận / Chuyên khoa thực nhận</label>
+                        <input type="text" id="receiverDept" value="Khoa Kiểm soát nhiễm khuẩn">
+                    </div>
+                    <div class="form-group">
+                        <label for="fundingSource">Nguồn kinh phí</label>
+                        <input type="text" id="fundingSource" value="Thu học phí - Xã hội hóa">
+                    </div>
+                    
+                    <h3>3. Thông Tin Ký Duyệt</h3>
+                    <div class="form-group">
+                        <label for="signLocationDate">Địa danh, ngày ký</label>
+                        <input type="text" id="signLocationDate" value="Hà Nội, ngày     tháng     năm 2026">
+                    </div>
+                    <div class="form-group">
+                        <label for="leaderSpecialist">Lãnh đạo chuyên khoa</label>
+                        <input type="text" id="leaderSpecialist" value="Trương Anh Thư">
+                    </div>
+                    <div class="form-group">
+                        <label for="viceDirector">Lãnh đạo Viện ĐT-NCYD</label>
+                        <input type="text" id="viceDirector" value="Vũ Văn Nhân">
+                    </div>
+                    <div class="form-group" style="display: none;">
+                        <label for="officerManager">Cán bộ quản lý (ẩn)</label>
+                        <input type="text" id="officerManager" value="LÊ HỒNG PHONG">
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Top Action Bar -->
+            <header class="main-header no-print">
+                <div class="header-left">
+                    <a href="index.html" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon" style="transform: rotate(180deg);">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                        Quay lại trang chủ
+                    </a>
+                </div>
+
+                <div class="header-actions">
+                    <button type="button" class="btn btn-rose" id="btnExportFeeSettlement">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Xuất Thanh toán KP (.xlsx)
+                    </button>
+                    <button type="button" class="btn btn-emerald" id="btnPrint">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                            <polyline points="6 9 6 2 18 2 18 9"/>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                            <rect x="6" y="14" width="12" height="8"/>
+                        </svg>
+                        In / Lưu PDF
+                    </button>
+                </div>
+            </header>
+
+            <!-- Workspace Views -->
+            <div class="workspace-views">
+                <div class="view-panel active" id="view-preview" style="overflow-y: auto; height: calc(100vh - 70px);">
+                    <div class="preview-pages-container">
+                        <div class="document-paper A4-sheet" id="paperDocument1">
+                            <div class="paper-loading">Đang tải tài liệu...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script src="thanh-toan-kinh-phi.js"></script>
+</body>
+</html>

@@ -1,6 +1,16 @@
-# Batch 02 · Day 06 — AI Product Hackathon
+# 2A202600911-LeHongPhong-Day6 (Lớp AICB-P1 · Nhóm 1)
 
-> SPEC → Prototype → Demo. Hôm nay không có bài giảng mới — hôm nay chứng minh: SPEC là giả thuyết, prototype là bằng chứng, demo là thuyết phục.
+## Thông Tin Thành Viên & Phân Công Nhiệm Vụ
+- **Học viên:** Lê Hồng Phong
+- **Mã học viên:** 2A202600911
+- **Lớp:** AICB-P1
+- **Đơn vị:** Khoa Kiểm soát nhiễm khuẩn, Bệnh viện Bạch Mai
+- **Vai trò & Phân công:** Đảm nhận toàn bộ các khâu từ lên ý tưởng, viết SPEC sản phẩm, thiết kế giao diện (HTML/CSS), lập trình logic đối soát học phí, kết nối Google Gemini API (JavaScript) và thực hiện kiểm thử.
+
+## Tóm Tắt Sản Phẩm: Trợ Lý Đối Soát Học Phí Thông Minh (TRIA)
+Ứng dụng hỗ trợ cán bộ hành chính tại Khoa Kiểm soát nhiễm khuẩn - Bệnh viện Bạch Mai tự động đối soát sao kê tài khoản ngân hàng với danh sách học viên chưa đóng phí. 
+- **Công nghệ chính:** Tích hợp mô hình ngôn ngữ lớn (Gemini 1.5 Flash) để thực hiện so khớp mờ ngữ cảnh (fuzzy matching), giải nghĩa các nội dung viết tắt không dấu, xử lý các giao dịch chuyển gộp hoặc chuyển khoản hộ.
+- **Tính năng nổi bật:** Hiển thị trực quan độ tin cậy và lập luận đối soát của AI; cho phép cán bộ hành chính phê duyệt hoặc từ chối nhanh kết quả khớp; hỗ trợ gán đè thủ công học viên khi cần thiết.
 
 ---
 
